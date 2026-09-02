@@ -309,23 +309,10 @@ copies of the Software...
 
 ---
 
-## 🙏 致谢
-
-- [Electron](https://www.electronjs.org/) - 跨平台桌面应用框架
-- [Vue.js](https://vuejs.org/) - 渐进式 JavaScript 框架
-- [Element Plus](https://element-plus.org/) - Vue 3 组件库
-- [animal-island-vue](https://github.com/animal-island/animal-island-vue) - 可爱的动物岛组件
-- [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) / Node.js `node:sqlite` - 高性能 SQLite 绑定
-- [SheetJS (xlsx)](https://sheetjs.com/) - Excel 解析库
-- [electron-vite](https://electron-vite.org/) - 极速开发构建工具
-- [electron-builder](https://www.electron.build/) - 完整的打包解决方案
-
----
-
 <p align="center">
   <b>如果这个项目对你有帮助，请给个 ⭐ Star 支持一下！</b>
 </p>
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/your-username">Your Name</a>
+  Made with ❤️
 </p>
