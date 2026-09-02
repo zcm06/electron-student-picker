@@ -1,0 +1,61 @@
+{
+  "name": "student-picker-electron",
+  "version": "0.1.0",
+  "description": "智能点名系统（Electron + Vue3 版）",
+  "main": "./out/main/index.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "postinstall": "electron-builder install-app-deps",
+    "build:win": "electron-vite build && electron-builder --win",
+    "build:mac": "electron-vite build && electron-builder --mac"
+  },
+  "devDependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "electron": "^44.1.1",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^5.0.0",
+    "element-plus": "^2.14.5",
+    "vite": "^7.3.6",
+    "vue": "^3.5.42"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "@esbuild/win32-x64@0.25.12": true,
+    "@esbuild/win32-x64@0.28.2": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "dependencies": {
+    "animal-island-vue": "^1.0.0",
+    "vue-router": "^4.6.4",
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "com.example.studentpicker",
+    "productName": "StudentPicker",
+    "artifactName": "智能点名系统 ${version}.exe",
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "智能点名系统"
+    },
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/@fontsource/**/*.woff",
+      "!node_modules/@fontsource/**/*.woff2",
+      "!node_modules/@fontsource/**/*.md",
+      "!node_modules/@fontsource/**/*.json"
+    ],
+    "asarUnpack": [
+      "node_modules/xlsx/**"
+    ]
+  }
+}
