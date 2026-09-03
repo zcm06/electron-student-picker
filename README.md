@@ -1,13 +1,12 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/electron/electron/main/assets/electron_logo_200.png" alt="Electron" width="80" />
   <img src="https://vuejs.org/images/logo.png" alt="Vue 3" width="80" style="margin-left: 20px;" />
-  <img src="https://element-plus.org/images/element-plus-logo-small.svg" alt="Element Plus" width="80" style="margin-left: 20px;" />
 </p>
 
 <h1 align="center">🎯 智能点名系统</h1>
 
 <p align="center">
-  <strong>基于 Electron + Vue 3 + Element Plus 的桌面端随机点名工具</strong>
+  <strong>基于 Electron + Vue 3 + animal-island-vue 的桌面端随机点名工具</strong>
 </p>
 
 <p align="center">
@@ -23,7 +22,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Electron-44-47848F?style=for-the-badge&logo=electron&logoColor=white" alt="Electron 44" />
   <img src="https://img.shields.io/badge/Vue-3.5-42B883?style=for-the-badge&logo=vue.js&logoColor=white" alt="Vue 3.5" />
-  <img src="https://img.shields.io/badge/Element_Plus-2.14-409EFF?style=for-the-badge&logo=element&logoColor=white" alt="Element Plus" />
   <img src="https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 7" />
   <img src="https://img.shields.io/badge/SQLite-3-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
@@ -53,7 +51,7 @@
 |------|----------|------|
 | **桌面框架** | Electron + electron-vite | 44 / 5 |
 | **前端框架** | Vue 3 + Vue Router 4 | 3.5 / 4.6 |
-| **UI 组件库** | Element Plus + animal-island-vue | 2.14 / 1.0 |
+| **UI 组件库** | animal-island-vue | 1.0 |
 | **数据库** | better-sqlite3 (Node.js 内置 `node:sqlite`) | — |
 | **打包工具** | electron-builder | 26 |
 | **Excel 解析** | xlsx (SheetJS) | 0.18 |
@@ -163,7 +161,7 @@ electron-student-picker/
 │       │   │   └── AdminPage.vue    # 管理页面：班级/学生 CRUD、搜索、批量操作
 │       │   ├── router/index.js      # Vue Router 配置（Memory History）
 │       │   ├── App.vue              # 根布局：顶部导航栏 + 路由出口
-│       │   ├── main.js              # 入口：挂载 Vue + Element Plus + animal-island-vue
+│       │   ├── main.js              # 入口：挂载 Vue + animal-island-vue
 │       │   └── assets/base.css      # 全局基础样式
 │       └── index.html             # HTML 模板
 ├── electron.vite.config.mjs       # Vite + electron-vite 配置
@@ -230,7 +228,6 @@ CREATE TABLE students (
   "electron-vite": "^5.0.0",
   "vue": "^3.5.42",
   "vue-router": "^4.6.4",
-  "element-plus": "^2.14.5",
   "animal-island-vue": "^1.0.0",
   "xlsx": "^0.18.5"
 }
