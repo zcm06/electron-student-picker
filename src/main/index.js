@@ -84,12 +84,19 @@ function registerIpc() {
     return db.prepare('DELETE FROM students WHERE id = ?').run(id).changes > 0
   })
 
-  // 批量删除学生（按 id 数组）
+  // 批量删除学生（按 id 数组，事务保证要么全删要么不删）
   ipcMain.handle('db:deleteStudents', (_e, ids) => {
     const stmt = db.prepare('DELETE FROM students WHERE id = ?')
     let count = 0
-    for (const id of ids) {
-      count += stmt.run(id).changes
+    db.exec('BEGIN')
+    try {
+      for (const id of ids) {
+        count += stmt.run(id).changes
+      }
+      db.exec('COMMIT')
+    } catch (err) {
+      db.exec('ROLLBACK')
+      throw err
     }
     return count
   })
@@ -104,12 +111,19 @@ function registerIpc() {
     const stmt = db.prepare('INSERT OR IGNORE INTO students (name, class) VALUES (?, ?)')
     const classStmt = db.prepare('INSERT OR IGNORE INTO classes (name) VALUES (?)')
     let inserted = 0
-    for (const r of rows) {
-      const name = String(r.name ?? '').trim()
-      const cls = String(r.class ?? '').trim()
-      if (!name || !cls) continue
-      classStmt.run(cls)
-      inserted += stmt.run(name, cls).changes
+    db.exec('BEGIN')
+    try {
+      for (const r of rows) {
+        const name = String(r.name ?? '').trim()
+        const cls = String(r.class ?? '').trim()
+        if (!name || !cls) continue
+        classStmt.run(cls)
+        inserted += stmt.run(name, cls).changes
+      }
+      db.exec('COMMIT')
+    } catch (err) {
+      db.exec('ROLLBACK')
+      throw err
     }
     return { inserted, total: rows.length }
   })
