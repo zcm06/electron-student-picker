@@ -3,6 +3,7 @@ import { contextBridge, ipcRenderer } from 'electron'
 // 暴露给渲染进程的受控 API
 const api = {
   listClasses: () => ipcRenderer.invoke('db:listClasses'),
+  addClass: (className) => ipcRenderer.invoke('db:addClass', className),
   listStudents: (className) => ipcRenderer.invoke('db:listStudents', className),
   listStudentsDetail: (className) => ipcRenderer.invoke('db:listStudentsDetail', className),
   addStudent: (name, className) => ipcRenderer.invoke('db:addStudent', name, className),

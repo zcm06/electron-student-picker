@@ -45,10 +45,15 @@ function registerIpc() {
   const db = getDb()
 
   ipcMain.handle('db:listClasses', () => {
-    const rows = db
-      .prepare('SELECT DISTINCT class AS c FROM students ORDER BY c')
-      .all()
-    return rows.map((r) => r.c)
+    const rows = db.prepare('SELECT name FROM classes ORDER BY name').all()
+    return rows.map((r) => r.name)
+  })
+
+  // 添加班级（返回是否新增成功，班级已存在时返回 false）
+  ipcMain.handle('db:addClass', (_e, className) => {
+    const name = String(className ?? '').trim()
+    if (!name) return false
+    return db.prepare('INSERT OR IGNORE INTO classes (name) VALUES (?)').run(name).changes > 0
   })
 
   ipcMain.handle('db:listStudents', (_e, className) => {
@@ -67,6 +72,7 @@ function registerIpc() {
 
   // 添加单个学生（返回是否新增成功）
   ipcMain.handle('db:addStudent', (_e, name, className) => {
+    db.prepare('INSERT OR IGNORE INTO classes (name) VALUES (?)').run(className)
     const result = db
       .prepare('INSERT OR IGNORE INTO students (name, class) VALUES (?, ?)')
       .run(name, className)
@@ -89,16 +95,20 @@ function registerIpc() {
   })
 
   ipcMain.handle('db:clearClass', (_e, className) => {
-    return db.prepare('DELETE FROM students WHERE class = ?').run(className).changes
+    const changes = db.prepare('DELETE FROM students WHERE class = ?').run(className).changes
+    db.prepare('DELETE FROM classes WHERE name = ?').run(className)
+    return changes
   })
 
   ipcMain.handle('db:importStudents', (_e, rows) => {
     const stmt = db.prepare('INSERT OR IGNORE INTO students (name, class) VALUES (?, ?)')
+    const classStmt = db.prepare('INSERT OR IGNORE INTO classes (name) VALUES (?)')
     let inserted = 0
     for (const r of rows) {
       const name = String(r.name ?? '').trim()
       const cls = String(r.class ?? '').trim()
       if (!name || !cls) continue
+      classStmt.run(cls)
       inserted += stmt.run(name, cls).changes
     }
     return { inserted, total: rows.length }
