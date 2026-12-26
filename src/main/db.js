@@ -19,7 +19,14 @@ export function getDb() {
       name TEXT NOT NULL,
       class TEXT NOT NULL,
       UNIQUE(name, class)
-    )
+    );
+    CREATE TABLE IF NOT EXISTS classes (
+      name TEXT PRIMARY KEY
+    );
+    -- 迁移旧数据：把已有学生所在的班级补进 classes 表，
+    -- 并清掉旧版本新建班级时插入的占位学生
+    INSERT OR IGNORE INTO classes (name) SELECT DISTINCT class FROM students;
+    DELETE FROM students WHERE name = '(占位)';
   `)
   return db
 }

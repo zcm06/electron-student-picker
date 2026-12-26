@@ -85,18 +85,15 @@ async function submitAddClass() {
     Notification.warning({ message: '该班级已存在' })
     return
   }
-  const ok = await window.api.addStudent('(占位)', cls)
+  const ok = await window.api.addClass(cls)
   if (ok) {
     await loadClasses()
     selectedClass.value = cls
     await loadStudents()
-    const placeholder = students.value.find((s) => s.name === '(占位)')
-    if (placeholder) {
-      await window.api.deleteStudent(placeholder.id)
-      await loadStudents()
-    }
     addClassVisible.value = false
     Notification.success({ message: `班级「${cls}」已创建` })
+  } else {
+    Notification.warning({ message: '该班级已存在' })
   }
 }
 
